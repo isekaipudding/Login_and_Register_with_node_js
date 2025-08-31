@@ -1,0 +1,33 @@
+-- DB
+CREATE DATABASE IF NOT EXISTS node_js_register
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_0900_ai_ci;
+
+USE node_js_register;
+
+-- 테이블
+CREATE TABLE users (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+  username       VARCHAR(30)  NOT NULL,
+  password_hash  VARCHAR(255) NOT NULL,
+
+  full_name      VARCHAR(50)  NOT NULL,
+  birthdate      DATE         NOT NULL,
+  address        VARCHAR(200) NOT NULL,
+  email          VARCHAR(255) NOT NULL,
+  gender         ENUM('male','female','other') NOT NULL,
+
+  pw_question    VARCHAR(100) NOT NULL,
+  pw_answer_hash VARCHAR(255) NOT NULL,
+
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+  UNIQUE KEY uq_users_username (username),
+  UNIQUE KEY uq_users_email (email),
+  KEY idx_users_created_at (created_at)
+) ENGINE=InnoDB;
+
+-- 컬럼 확인
+SHOW COLUMNS FROM users;
