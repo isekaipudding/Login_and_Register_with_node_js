@@ -12,7 +12,7 @@ CREATE TABLE users (
   username       VARCHAR(30)  NOT NULL,
   password_hash  VARCHAR(255) NOT NULL,
 
-  full_name      VARCHAR(50)  NOT NULL,
+  name           VARCHAR(50)  NOT NULL,
   birthdate      DATE         NOT NULL,
   address        VARCHAR(200) NOT NULL,
   email          VARCHAR(255) NOT NULL,
